@@ -2,6 +2,7 @@ import subprocess
 
 from ..utils import R2dState, execute_cmd
 from .base import ContentProvider, ContentProviderException
+from security import safe_command
 
 args_enabling_topic = ["--config", "extensions.topic="]
 
@@ -65,7 +66,7 @@ class Mercurial(ContentProvider):
                 raise ValueError(f"Failed to update to ref {ref}")
 
         cmd = ["hg", "identify", "-i"] + args_enabling_topic
-        sha1 = subprocess.Popen(cmd, stdout=subprocess.PIPE, cwd=output_dir)
+        sha1 = safe_command.run(subprocess.Popen, cmd, stdout=subprocess.PIPE, cwd=output_dir)
         self._node_id = sha1.stdout.read().decode().strip()
 
     @property
