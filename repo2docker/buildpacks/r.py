@@ -221,7 +221,7 @@ class RBuildPack(PythonBuildPack):
                         "%Y-%m-%dT00:00:00Z"
                     ),
                 },
-            ).json()
+            timeout=60).json()
             # Construct a snapshot URL that will give us binary packages for appropriate ubuntu version
             if "upsi" in snapshots:
                 return (
