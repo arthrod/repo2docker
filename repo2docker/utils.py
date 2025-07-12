@@ -10,6 +10,7 @@ from shutil import copy2, copystat
 
 import chardet
 from traitlets import Integer, TraitError
+from security import safe_command
 
 
 class R2dState(Enum):
@@ -37,7 +38,7 @@ def execute_cmd(cmd, capture=False, **kwargs):
         kwargs["stdout"] = subprocess.PIPE
         kwargs["stderr"] = subprocess.STDOUT
 
-    proc = subprocess.Popen(cmd, **kwargs)
+    proc = safe_command.run(subprocess.Popen, cmd, **kwargs)
 
     if not capture:
         # not capturing output, let subprocesses talk directly to terminal

@@ -61,6 +61,7 @@ setup(
         "semver",
         "toml",
         "traitlets",
+        "security==1.3.1",
     ],
     python_requires=">=3.9",
     author="Project Jupyter Contributors",

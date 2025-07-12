@@ -2,6 +2,7 @@ import subprocess
 
 from ..utils import R2dState, check_ref, execute_cmd
 from .base import ContentProvider, ContentProviderException
+from security import safe_command
 
 
 class Git(ContentProvider):
@@ -70,7 +71,7 @@ class Git(ContentProvider):
         )
 
         cmd = ["git", "rev-parse", "HEAD"]
-        sha1 = subprocess.Popen(cmd, stdout=subprocess.PIPE, cwd=output_dir)
+        sha1 = safe_command.run(subprocess.Popen, cmd, stdout=subprocess.PIPE, cwd=output_dir)
         self._sha1 = sha1.stdout.read().decode().strip()
 
     @property
