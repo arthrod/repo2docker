@@ -80,7 +80,7 @@ def set_python(py_env_file, py):
     if os.path.exists(py_env_file):
         # only clobber auto-generated files
         with open(py_env_file) as f:
-            text = f.readline()
+            text = f.readline(5_000_000)
             if "GENERATED" not in text:
                 return
 
