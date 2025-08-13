@@ -25,8 +25,8 @@ class JuliaProjectTomlBuildPack(PythonBuildPack):
     def all_julias(self):
         try:
             json = requests.get(
-                "https://julialang-s3.julialang.org/bin/versions.json"
-            ).json()
+                "https://julialang-s3.julialang.org/bin/versions.json", 
+            timeout=60).json()
         except Exception as e:
             raise RuntimeError(f"Failed to fetch available Julia versions: {e}")
         vers = [semver.VersionInfo.parse(v) for v in json.keys()]
